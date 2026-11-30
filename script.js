@@ -3,35 +3,54 @@
 
   var data = window.LESSON_DATA;
   var screens = Array.from(document.querySelectorAll(".screen"));
-  var audio1 = document.getElementById("audio1");
-  var audio3 = document.getElementById("audio3");
-  var firstPart3Visit = true;
   var translationsVisible = true;
   var readingRows = [];
-  var timedRows = [];
+  var storageKey = "haohao-a-modo-tuo-draft-v1";
 
   function normalize(value) {
     return value.trim().toLocaleLowerCase("it-IT");
   }
 
   function setMedia() {
-    [audio1, audio3].forEach(function (audio) {
-      audio.src = data.media.audio || "";
-      var message = audio.parentElement.querySelector(".audio-message");
-      if (!data.media.audio) message.textContent = "Audio non ancora inserito. 音频尚未导入。";
-      audio.addEventListener("error", function () {
-        message.textContent = "Non è stato possibile caricare l'audio. 音频加载失败，请检查素材路径。";
-      });
-      audio.addEventListener("loadedmetadata", function () { message.textContent = ""; });
+    document.querySelectorAll("[data-youtube-player]").forEach(function (host) {
+      var iframe = document.createElement("iframe");
+      iframe.src = "https://www.youtube.com/embed/" + data.media.youtubeId + "?rel=0&enablejsapi=1";
+      iframe.title = "Elisa - A modo tuo (video ufficiale YouTube)";
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      if (host.dataset.loading !== "eager") iframe.loading = "lazy";
+      host.appendChild(iframe);
     });
-    if (data.media.cover) {
-      var image = document.getElementById("cover-image");
-      image.src = data.media.cover;
-      image.alt = data.media.coverAlt || image.alt;
-      image.hidden = false;
-      document.getElementById("cover-placeholder").hidden = true;
-      document.getElementById("cover-caption").textContent = "Copertina del singolo «A modo tuo» – Elisa.";
+    document.querySelectorAll("[data-youtube-link]").forEach(function (link) {
+      link.href = data.media.youtubeUrl;
+    });
+  }
+
+  function saveDraft() {
+    try {
+      var values = Array.from(document.querySelectorAll(".lyric-input")).map(function (input) { return input.value; });
+      localStorage.setItem(storageKey, JSON.stringify(values));
+    } catch (error) {
+      /* The exercise remains usable when private browsing blocks storage. */
     }
+  }
+
+  function restoreDraft() {
+    try {
+      var values = JSON.parse(localStorage.getItem(storageKey) || "[]");
+      document.querySelectorAll(".lyric-input").forEach(function (input, index) {
+        if (typeof values[index] === "string") input.value = values[index];
+      });
+    } catch (error) {
+      /* Ignore invalid or unavailable local drafts. */
+    }
+  }
+
+  function pauseVideos() {
+    document.querySelectorAll(".video-frame iframe").forEach(function (iframe) {
+      iframe.contentWindow.postMessage(JSON.stringify({ event: "command", func: "pauseVideo", args: [] }), "*");
+    });
   }
 
   function renderFillLyrics() {
@@ -125,26 +144,16 @@
         row.append(italian, chinese);
         stanzaNode.appendChild(row);
         readingRows.push(row);
-        timedRows.push({ element: row, time: Number(line.time) });
       });
       host.appendChild(stanzaNode);
     });
-    var hasTimeline = timedRows.length > 0 && timedRows.every(function (row, index) {
-      return Number.isFinite(row.time) && (index === 0 || row.time > timedRows[index - 1].time);
-    });
-    if (hasTimeline) document.getElementById("sync-option").hidden = false;
-    else timedRows = [];
   }
 
   function showScreen(id) {
-    [audio1, audio3].forEach(function (audio) { audio.pause(); });
+    pauseVideos();
     screens.forEach(function (screen) {
       screen.classList.toggle("active", screen.id === id);
     });
-    if (id === "part3" && firstPart3Visit) {
-      audio3.currentTime = 0;
-      firstPart3Visit = false;
-    }
     window.scrollTo(0, 0);
     var heading = document.querySelector("#" + id + " h1, #" + id + " h2");
     if (heading) {
@@ -196,30 +205,16 @@
     document.querySelector(".lyric-input").focus();
   }
 
-  function updateTimeline() {
-    if (!timedRows.length) return;
-    var current = 0;
-    timedRows.forEach(function (row, index) { if (audio3.currentTime >= row.time) current = index; });
-    timedRows.forEach(function (row, index) {
-      row.element.classList.toggle("current", index === current);
-      row.element.classList.toggle("past", index < current);
-      row.element.classList.toggle("future", index > current);
-    });
-    if (!audio3.paused && document.getElementById("auto-scroll").checked) {
-      timedRows[current].element.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
-  }
-
   function restart() {
-    [audio1, audio3].forEach(function (audio) { audio.pause(); audio.currentTime = 0; });
+    pauseVideos();
     document.getElementById("lyrics-form").reset();
+    try { localStorage.removeItem(storageKey); } catch (error) { /* Storage is optional. */ }
     retryAnswers();
     document.querySelectorAll(".vocab-card").forEach(function (card) { card.open = false; });
     translationsVisible = true;
     document.getElementById("toggle-translation").textContent = "Nascondi la traduzione";
     document.getElementById("toggle-translation").setAttribute("aria-pressed", "true");
-    readingRows.forEach(function (row) { row.classList.remove("translation-hidden", "current", "past", "future"); });
-    firstPart3Visit = true;
+    readingRows.forEach(function (row) { row.classList.remove("translation-hidden"); });
     showScreen("home");
   }
 
@@ -227,6 +222,7 @@
   renderVocabulary();
   renderReadingLyrics();
   setMedia();
+  restoreDraft();
 
   document.addEventListener("click", function (event) {
     var button = event.target.closest("[data-go]");
@@ -236,6 +232,7 @@
   document.getElementById("lyrics-form").addEventListener("keydown", function (event) {
     if (event.key === "Enter") event.preventDefault();
   });
+  document.getElementById("lyrics-form").addEventListener("input", saveDraft);
   document.getElementById("check").addEventListener("click", checkAnswers);
   document.getElementById("retry").addEventListener("click", retryAnswers);
   document.getElementById("restart").addEventListener("click", restart);
@@ -245,6 +242,4 @@
     event.currentTarget.textContent = translationsVisible ? "Nascondi la traduzione" : "Mostra la traduzione";
     event.currentTarget.setAttribute("aria-pressed", String(translationsVisible));
   });
-  audio3.addEventListener("timeupdate", updateTimeline);
-  audio3.addEventListener("seeked", updateTimeline);
 }());

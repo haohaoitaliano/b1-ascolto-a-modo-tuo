@@ -1,9 +1,8 @@
-/* Original test content. Replace only this file after obtaining usage rights. */
+/* Original learning content. It does not reproduce the song lyrics. */
 window.LESSON_DATA = {
   media: {
-    audio: "assets/audio/test-tone.wav",
-    cover: "",
-    coverAlt: "Copertina del singolo A modo tuo di Elisa"
+    youtubeId: "R3Wf53M_YRM",
+    youtubeUrl: "https://www.youtube.com/watch?v=R3Wf53M_YRM"
   },
   fillStanzas: [
     [
@@ -27,22 +26,22 @@ window.LESSON_DATA = {
   ],
   readingStanzas: [
     [
-      { it: "Domani partirò con il sole", zh: "明天我会迎着阳光出发", time: 0.4 },
-      { it: "e porterò con me un quaderno", zh: "我会随身带上一本笔记本", time: 2.8 },
-      { it: "lungo la strada ascolterò il vento", zh: "在路上，我会聆听风声", time: 5.2 },
-      { it: "poi scriverò un pensiero sincero", zh: "然后写下一句真诚的心声", time: 7.6 }
+      { it: "Domani partirò con il sole", zh: "明天我会迎着阳光出发" },
+      { it: "e porterò con me un quaderno", zh: "我会随身带上一本笔记本" },
+      { it: "lungo la strada ascolterò il vento", zh: "在路上，我会聆听风声" },
+      { it: "poi scriverò un pensiero sincero", zh: "然后写下一句真诚的心声" }
     ],
     [
-      { it: "A modo mio", zh: "用我自己的方式", time: 10.0 },
-      { it: "io proverò e imparerò", zh: "我会尝试，也会学习", time: 11.6 },
-      { it: "se cadrò, mi alzerò", zh: "如果跌倒，我会站起来", time: 14.0 },
-      { it: "e ancora camminerò", zh: "然后继续向前走", time: 16.4 }
+      { it: "A modo mio", zh: "用我自己的方式" },
+      { it: "io proverò e imparerò", zh: "我会尝试，也会学习" },
+      { it: "se cadrò, mi alzerò", zh: "如果跌倒，我会站起来" },
+      { it: "e ancora camminerò", zh: "然后继续向前走" }
     ],
     [
-      { it: "Sarà un viaggio da inventare", zh: "这会是一段等待创造的旅程", time: 18.8 },
-      { it: "con le domande che farò", zh: "带着我将提出的问题", time: 21.2 },
-      { it: "ogni risposta mi farà cambiare", zh: "每一个答案都会让我改变", time: 23.6 },
-      { it: "e piano piano crescerò", zh: "而我会慢慢成长", time: 26.0 }
+      { it: "Sarà un viaggio da inventare", zh: "这会是一段等待创造的旅程" },
+      { it: "con le domande che farò", zh: "带着我将提出的问题" },
+      { it: "ogni risposta mi farà cambiare", zh: "每一个答案都会让我改变" },
+      { it: "e piano piano crescerò", zh: "而我会慢慢成长" }
     ]
   ],
   vocabulary: [

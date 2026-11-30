@@ -1,0 +1,5 @@
+# Local copyrighted lesson media - never commit or publish.
+assets/audio/a-modo-tuo.mp3
+
+# macOS metadata
+.DS_Store

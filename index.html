@@ -16,13 +16,11 @@
       <div class="cover-inner">
         <p class="brand">好好意语 · A2–B1</p>
         <p class="eyebrow">Impariamo l'italiano con la musica</p>
-        <figure>
-          <div class="cover-placeholder" id="cover-placeholder" role="img" aria-label="Copertina non ancora disponibile">
-            <span>♪</span><small>Copertina da inserire</small>
-          </div>
-          <img id="cover-image" alt="Copertina del singolo A modo tuo di Elisa" hidden>
-          <figcaption id="cover-caption">Copertina non ancora inserita.</figcaption>
-        </figure>
+        <div class="video-card home-video">
+          <div class="video-frame" data-youtube-player data-loading="eager"></div>
+          <p class="video-credit">Video ufficiale: ElisaVEVO su YouTube.</p>
+          <a class="youtube-link" data-youtube-link target="_blank" rel="noopener noreferrer">Ascolta su YouTube ↗</a>
+        </div>
         <h1>A modo tuo</h1>
         <p class="artist">Elisa</p>
         <p class="promise">Ascolta · Scopri · Comprendi</p>
@@ -33,11 +31,14 @@
     <section class="screen lesson" id="part1">
       <header>
         <p class="step">Parte 1 di 3</p>
-        <h2>Ascolta e completa</h2>
-        <p>Ascolta la canzone e completa il testo con le parole mancanti.</p>
-        <p class="zh">听歌曲，填写歌词中缺失的单词。</p>
+        <h2>Ascolta e scopri il futuro</h2>
+        <p>Ascolta la canzone. Poi completa questo breve testo originale con i verbi al futuro.</p>
+        <p class="zh">听歌曲，然后用简单将来时完成这段原创短文。</p>
       </header>
-      <div class="audio-dock"><audio id="audio1" controls preload="metadata"></audio><p class="audio-message" role="status"></p></div>
+      <div class="video-dock video-card">
+        <div class="video-frame" data-youtube-player></div>
+        <a class="youtube-link" data-youtube-link target="_blank" rel="noopener noreferrer">Ascolta su YouTube ↗</a>
+      </div>
       <form id="lyrics-form" novalidate>
         <div class="lyrics fill-lyrics" id="fill-lyrics"></div>
         <div class="actions">
@@ -45,7 +46,7 @@
           <button class="secondary" id="retry" type="button" hidden>Riprova</button>
         </div>
         <div class="result" id="score" role="status" aria-live="polite" hidden></div>
-        <aside class="notice" id="future-note" hidden><strong>Hai notato?</strong> In questa canzone ci sono tanti verbi al futuro semplice!<span class="zh">你发现了吗？这首歌里有很多简单将来时动词！</span></aside>
+        <aside class="notice" id="future-note" hidden><strong>Hai notato?</strong> Hai usato tanti verbi al futuro semplice!<span class="zh">你发现了吗？你刚刚使用了很多简单将来时动词！</span></aside>
         <button class="primary next" id="to-part2" type="button" data-go="part2" hidden>Continua</button>
       </form>
     </section>
@@ -64,14 +65,16 @@
     <section class="screen lesson" id="part3">
       <header>
         <p class="step">Parte 3 di 3</p>
-        <h2>Riascolta e comprendi</h2>
-        <p>Riascolta la canzone e cerca di comprenderne il significato.</p>
-        <p class="zh">再听一遍歌曲，试着理解歌词所表达的含义。</p>
+        <h2>Riascolta e comprendi il tema</h2>
+        <p>Riascolta la canzone e leggi questo breve testo originale sul tema della crescita.</p>
+        <p class="zh">再听一遍歌曲，并阅读这段关于成长主题的原创短文。</p>
       </header>
-      <div class="audio-panel"><audio id="audio3" controls preload="metadata"></audio><p class="audio-message" role="status"></p></div>
+      <div class="video-card lesson-video">
+        <div class="video-frame" data-youtube-player></div>
+        <a class="youtube-link" data-youtube-link target="_blank" rel="noopener noreferrer">Ascolta su YouTube ↗</a>
+      </div>
       <div class="toolbar">
         <button class="secondary compact" id="toggle-translation" type="button" aria-pressed="true">Nascondi la traduzione</button>
-        <label id="sync-option" hidden><input id="auto-scroll" type="checkbox" checked> Scorrimento automatico</label>
       </div>
       <div class="lyrics reading-lyrics" id="reading-lyrics"></div>
       <button class="primary next" type="button" data-go="finish">Concludi</button>

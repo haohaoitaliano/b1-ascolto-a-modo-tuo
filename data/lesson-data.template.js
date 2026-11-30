@@ -1,9 +1,8 @@
 /* Copy this structure into lesson-data.js after obtaining usage rights. */
 window.LESSON_DATA = {
   media: {
-    audio: "assets/audio/a-modo-tuo.mp3",
-    cover: "assets/images/a-modo-tuo-cover.png",
-    coverAlt: "Descrizione accessibile della copertina"
+    youtubeId: "R3Wf53M_YRM",
+    youtubeUrl: "https://www.youtube.com/watch?v=R3Wf53M_YRM"
   },
   fillStanzas: [
     [
@@ -13,8 +12,8 @@ window.LESSON_DATA = {
   ],
   readingStanzas: [
     [
-      { it: "Prima riga in italiano", zh: "第一行中文翻译", time: 0.0 },
-      { it: "Seconda riga in italiano", zh: "第二行中文翻译", time: 4.2 }
+      { it: "Prima riga in italiano", zh: "第一行中文翻译" },
+      { it: "Seconda riga in italiano", zh: "第二行中文翻译" }
     ]
   ],
   vocabulary: [
