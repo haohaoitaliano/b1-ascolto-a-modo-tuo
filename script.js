@@ -215,7 +215,7 @@
     document.getElementById("toggle-translation").textContent = "Nascondi la traduzione";
     document.getElementById("toggle-translation").setAttribute("aria-pressed", "true");
     readingRows.forEach(function (row) { row.classList.remove("translation-hidden"); });
-    showScreen("home");
+    showScreen("part1");
   }
 
   renderFillLyrics();

@@ -110,3 +110,11 @@ audio{display:block;width:100%;height:44px}
 .reading-line{border-left:0}
 .reading-line.current,.reading-line.past:not(.current),.reading-line.future:not(.current){opacity:1;background:transparent}
 @media(max-width:390px){.video-dock{margin-inline:-6px}.video-card{padding:7px}.home-video{width:100%}.video-credit{font-size:.72rem}.youtube-link{width:100%;margin-inline:0}}
+.lesson-identity{margin-bottom:26px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.lesson-identity h1{margin:4px 0 0;font-size:clamp(2rem,7vw,3.2rem)}
+.lesson-identity h1 span{color:var(--muted);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:.55em;font-weight:600;white-space:nowrap}
+.video-tip{max-width:620px;margin:0 auto 10px;padding:10px 13px;border-left:4px solid var(--blue);border-radius:8px;color:var(--dark);background:var(--soft);font-size:.92rem;font-weight:750;line-height:1.55;text-align:left}
+.video-dock .video-tip{max-width:480px}
+.youtube-fallback{display:block;width:fit-content;margin:8px auto 1px;color:var(--muted);font-size:.78rem;text-decoration:underline;text-underline-offset:3px}
+.youtube-fallback:hover,.youtube-fallback:focus-visible{color:var(--dark);outline:2px solid #9db5c2;outline-offset:3px}
+@media(max-width:390px){.lesson-identity{margin-bottom:20px}.video-tip{font-size:.85rem}.youtube-fallback{font-size:.74rem;text-align:center}}

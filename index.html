@@ -12,23 +12,11 @@
 </head>
 <body>
   <main>
-    <section class="screen cover active" id="home">
-      <div class="cover-inner">
+    <section class="screen lesson active" id="part1">
+      <div class="lesson-identity">
         <p class="brand">好好意语 · A2–B1</p>
-        <p class="eyebrow">Impariamo l'italiano con la musica</p>
-        <div class="video-card home-video">
-          <div class="video-frame" data-youtube-player data-loading="eager"></div>
-          <p class="video-credit">Video ufficiale: ElisaVEVO su YouTube.</p>
-          <a class="youtube-link" data-youtube-link target="_blank" rel="noopener noreferrer">Ascolta su YouTube ↗</a>
-        </div>
-        <h1>A modo tuo</h1>
-        <p class="artist">Elisa</p>
-        <p class="promise">Ascolta · Scopri · Comprendi</p>
-        <button class="primary" type="button" data-go="part1">Iniziamo!</button>
+        <h1>A modo tuo <span>— Elisa</span></h1>
       </div>
-    </section>
-
-    <section class="screen lesson" id="part1">
       <header>
         <p class="step">Parte 1 di 3</p>
         <h2>Ascolta e scopri il futuro</h2>
@@ -36,8 +24,9 @@
         <p class="zh">听歌曲，然后用简单将来时完成这段原创短文。</p>
       </header>
       <div class="video-dock video-card">
-        <div class="video-frame" data-youtube-player></div>
-        <a class="youtube-link" data-youtube-link target="_blank" rel="noopener noreferrer">Ascolta su YouTube ↗</a>
+        <p class="video-tip">直接点击视频中的 ▶ 播放按钮，就可以在当前页面边听歌边填空，不需要跳转到 YouTube！</p>
+        <div class="video-frame" data-youtube-player data-loading="eager"></div>
+        <a class="youtube-fallback" data-youtube-link target="_blank" rel="noopener noreferrer">如果视频无法播放，请点击这里前往 YouTube ↗</a>
       </div>
       <form id="lyrics-form" novalidate>
         <div class="lyrics fill-lyrics" id="fill-lyrics"></div>
@@ -70,8 +59,9 @@
         <p class="zh">再听一遍歌曲，并阅读这段关于成长主题的原创短文。</p>
       </header>
       <div class="video-card lesson-video">
+        <p class="video-tip">直接点击视频中的 ▶ 播放按钮，就可以在当前页面边听歌边阅读，不需要跳转到 YouTube！</p>
         <div class="video-frame" data-youtube-player></div>
-        <a class="youtube-link" data-youtube-link target="_blank" rel="noopener noreferrer">Ascolta su YouTube ↗</a>
+        <a class="youtube-fallback" data-youtube-link target="_blank" rel="noopener noreferrer">如果视频无法播放，请点击这里前往 YouTube ↗</a>
       </div>
       <div class="toolbar">
         <button class="secondary compact" id="toggle-translation" type="button" aria-pressed="true">Nascondi la traduzione</button>
