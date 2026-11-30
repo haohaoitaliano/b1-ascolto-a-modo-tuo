@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#4c6475">
+  <title>A modo tuo — 好好意语</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="data/lesson-data.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <section class="screen cover active" id="home">
+      <div class="cover-inner">
+        <p class="brand">好好意语 · A2–B1</p>
+        <p class="eyebrow">Impariamo l'italiano con la musica</p>
+        <figure>
+          <div class="cover-placeholder" id="cover-placeholder" role="img" aria-label="Copertina non ancora disponibile">
+            <span>♪</span><small>Copertina da inserire</small>
+          </div>
+          <img id="cover-image" alt="Copertina del singolo A modo tuo di Elisa" hidden>
+          <figcaption id="cover-caption">Copertina non ancora inserita.</figcaption>
+        </figure>
+        <h1>A modo tuo</h1>
+        <p class="artist">Elisa</p>
+        <p class="promise">Ascolta · Scopri · Comprendi</p>
+        <button class="primary" type="button" data-go="part1">Iniziamo!</button>
+      </div>
+    </section>
+
+    <section class="screen lesson" id="part1">
+      <header>
+        <p class="step">Parte 1 di 3</p>
+        <h2>Ascolta e completa</h2>
+        <p>Ascolta la canzone e completa il testo con le parole mancanti.</p>
+        <p class="zh">听歌曲，填写歌词中缺失的单词。</p>
+      </header>
+      <div class="audio-dock"><audio id="audio1" controls preload="metadata"></audio><p class="audio-message" role="status"></p></div>
+      <form id="lyrics-form" novalidate>
+        <div class="lyrics fill-lyrics" id="fill-lyrics"></div>
+        <div class="actions">
+          <button class="primary" id="check" type="button">Controlla</button>
+          <button class="secondary" id="retry" type="button" hidden>Riprova</button>
+        </div>
+        <div class="result" id="score" role="status" aria-live="polite" hidden></div>
+        <aside class="notice" id="future-note" hidden><strong>Hai notato?</strong> In questa canzone ci sono tanti verbi al futuro semplice!<span class="zh">你发现了吗？这首歌里有很多简单将来时动词！</span></aside>
+        <button class="primary next" id="to-part2" type="button" data-go="part2" hidden>Continua</button>
+      </form>
+    </section>
+
+    <section class="screen lesson" id="part2">
+      <header>
+        <p class="step">Parte 2 di 3</p>
+        <h2>Scopri le parole e le espressioni</h2>
+        <p>Scopri il significato di alcune parole ed espressioni della canzone.</p>
+        <p class="zh">一起来学习歌曲中的重点词汇和表达。</p>
+      </header>
+      <div class="vocab-list" id="vocab-list"></div>
+      <button class="primary next" type="button" data-go="part3">Continua</button>
+    </section>
+
+    <section class="screen lesson" id="part3">
+      <header>
+        <p class="step">Parte 3 di 3</p>
+        <h2>Riascolta e comprendi</h2>
+        <p>Riascolta la canzone e cerca di comprenderne il significato.</p>
+        <p class="zh">再听一遍歌曲，试着理解歌词所表达的含义。</p>
+      </header>
+      <div class="audio-panel"><audio id="audio3" controls preload="metadata"></audio><p class="audio-message" role="status"></p></div>
+      <div class="toolbar">
+        <button class="secondary compact" id="toggle-translation" type="button" aria-pressed="true">Nascondi la traduzione</button>
+        <label id="sync-option" hidden><input id="auto-scroll" type="checkbox" checked> Scorrimento automatico</label>
+      </div>
+      <div class="lyrics reading-lyrics" id="reading-lyrics"></div>
+      <button class="primary next" type="button" data-go="finish">Concludi</button>
+    </section>
+
+    <section class="screen finish" id="finish">
+      <div class="finish-card">
+        <span class="finish-icon">♪</span>
+        <h2>Complimenti! Hai completato l'attività! 🎉</h2>
+        <p>Ti è piaciuta questa canzone?</p><p>Se ti piace, prova a cantarla anche tu!</p>
+        <hr><p class="zh">你喜欢这首歌吗？</p><p class="zh">如果喜欢，也试着学唱这首歌吧！</p>
+        <button class="primary" id="restart" type="button">Ricomincia</button>
+      </div>
+    </section>
+  </main>
+  <noscript>Per usare questa attività, attiva JavaScript. 请启用 JavaScript。</noscript>
+</body>
+</html>
